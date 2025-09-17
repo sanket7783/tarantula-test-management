@@ -1,0 +1,65 @@
+# Tarantula Test Management Application Configuration (Java 11)
+spring:
+  application:
+    name: tarantula-test-management
+
+  datasource:
+    url: jdbc:h2:mem:tarantula;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    database-platform: org.hibernate.dialect.H2Dialect
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  thymeleaf:
+    cache: false
+    prefix: classpath:/templates/
+    suffix: .html
+
+  security:
+    user:
+      name: admin
+      password: admin
+      roles: ADMIN
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+logging:
+  level:
+    com.tarantula: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG
+
+# Custom application properties
+tarantula:
+  app:
+    name: "Tarantula Test Management"
+    version: "1.0.0"
+    description: "Agile Test Management Tool"
+
+---
+# Production profile for MySQL
+spring:
+  profiles: production
+  datasource:
+    url: jdbc:mysql://localhost:3306/tarantula?useSSL=false&serverTimezone=UTC
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: tarantula
+    password: tarantula
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.MySQL8Dialect
